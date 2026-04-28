@@ -76,8 +76,24 @@ body {
   z-index: -1;
 }
 
-.site-header.scrolled { border-bottom-color: rgba(0,0,0,0.08); }
-.site-header.scrolled::before { background: rgba(255,255,255,0.99); }
+/* ─── Navbar sur le hero (image de fond) : fond blanc ─── */
+.site-header.on-hero::before {
+  background: rgba(255,255,255,0.98);
+}
+.site-header.on-hero {
+  border-bottom-color: rgba(0,0,0,0.06);
+}
+
+/* ─── Navbar au scroll sur fond blanc : fond doré ─── */
+.site-header.scrolled { border-bottom-color: rgba(160,130,70,0.4); }
+.site-header.scrolled::before { background: rgba(201,169,110,0.98); }
+.site-header.scrolled .logo { color: var(--noir); }
+.site-header.scrolled .logo span { color: var(--noir-soft); }
+.site-header.scrolled .main-nav a { color: var(--noir); }
+.site-header.scrolled .main-nav a:hover,
+.site-header.scrolled .main-nav a.active { color: var(--blanc); }
+.site-header.scrolled .cart-link { color: var(--noir); }
+.site-header.scrolled .menu-toggle span { background: var(--noir); }
 
 .header-container {
   display: flex; align-items: center; justify-content: space-between;

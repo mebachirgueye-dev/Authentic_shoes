@@ -1,14 +1,28 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // ── Scroll header effect ──
+    // ── Navbar state (hero / scrolled / white) ──
     const header = document.getElementById('siteHeader');
+    const hero = document.querySelector('.hero');
+
+    function updateHeader() {
+        if (!header) return;
+        const scrollY = window.scrollY;
+        const isScrolled = scrollY > 20;
+
+        // Mode "scrolled" (fond blanc, accent doré)
+        header.classList.toggle('scrolled', isScrolled);
+
+        // Mode "on-hero" (sur l'image de fond, navbar blanche/transparente)
+        let onHero = false;
+        if (hero) {
+            const heroBottom = hero.getBoundingClientRect().bottom;
+            onHero = heroBottom > 80; // header height
+        }
+        header.classList.toggle('on-hero', onHero && !isScrolled);
+    }
+
     if (header) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
+        window.addEventListener('scroll', updateHeader);
+        updateHeader(); // init
     }
 
     // ── Mobile menu toggle ──
