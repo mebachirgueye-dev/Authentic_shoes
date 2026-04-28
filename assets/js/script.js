@@ -1,5 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Mobile menu toggle
+    // ── Scroll header effect ──
+    const header = document.getElementById('siteHeader');
+    if (header) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    }
+
+    // ── Mobile menu toggle ──
     const menuToggle = document.getElementById('menuToggle');
     const mainNav = document.getElementById('mainNav');
 
@@ -9,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Cart counter
+    // ── Cart counter ──
     let cartCount = 0;
     const cartCountEl = document.getElementById('cartCount');
 
@@ -23,43 +35,44 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Add to cart buttons
     document.querySelectorAll('.add-to-cart').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
             cartCount++;
             updateCart();
+            const originalText = btn.textContent;
             btn.textContent = 'Ajouté !';
             setTimeout(() => {
-                btn.textContent = 'Ajouter au panier';
+                btn.textContent = originalText;
             }, 1500);
         });
     });
 
-    // Brand filter on index
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const productCards = document.querySelectorAll('.product-card');
+    // ── Scroll animations (Intersection Observer) ──
+    const revealEls = document.querySelectorAll('.reveal');
+    if (revealEls.length > 0) {
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.08
+        };
 
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const filter = btn.dataset.filter;
-            productCards.forEach(card => {
-                if (filter === 'all' || card.dataset.brand === filter) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
                 }
             });
-        });
-    });
+        }, observerOptions);
 
-    // Smooth scroll for anchor links
+        revealEls.forEach(el => observer.observe(el));
+    }
+
+    // ── Smooth anchor scroll ──
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
+        anchor.addEventListener('click', function (e) {
             const href = this.getAttribute('href');
             if (href.length > 1) {
                 const target = document.querySelector(href);
